@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070606">
+<title>Your project | BlackCore Studio</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070606;--card:#121010;--line:#2b2424;--ink:#f3eded;--soft:#b3a8a8;--red:#e01424;--glow:#ff5563}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Urbanist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.page{max-width:1120px;margin:auto;padding:24px clamp(18px,4vw,40px) 72px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font:700 18px/1 Cinzel,serif;letter-spacing:.08em}
+.brand img{width:44px;height:44px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#b8101d}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:40px;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,72px)}
+h1{font:500 clamp(36px,5.6vw,66px)/1.08 Cinzel,serif;text-wrap:balance}
+.what{margin-top:12px;font-size:19px;color:var(--soft)}
+.now{margin-top:30px;padding-left:18px;border-left:3px solid var(--red)}
+.now b{display:block;font-size:24px;line-height:1.3}
+.now span{color:var(--soft)}
+.core{position:relative;width:100%;max-width:320px;margin:auto}
+.core svg{display:block;width:100%;overflow:visible}
+.core .fill{filter:drop-shadow(0 0 7px rgba(255,40,60,.75));transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.core p{text-align:center;color:var(--soft);margin-top:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.stack{display:grid;gap:20px}
+section{padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+h2{font-size:21px;font-weight:700;margin-bottom:16px}
+.stages li{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 14px;padding-bottom:24px}
+.stages li:last-child{padding-bottom:0}
+.stages li::before{content:'';width:16px;height:16px;margin:5px 3px 0;border:2px solid #655858;border-radius:50%;background:var(--card);z-index:1}
+.stages li:not(:last-child)::after{content:'';position:absolute;left:10px;top:14px;bottom:-6px;width:2px;background:#3a3030}
+.stages .done::before{border-color:var(--red);background:var(--red)}
+.stages .done:not(:last-child)::after{background:var(--red)}
+.stages .here::before{border-color:var(--glow);box-shadow:0 0 0 5px rgba(255,60,80,.22)}
+.stages b{font-weight:600}.stages .here b{font-weight:700;color:var(--glow)}
+.stages time,.updates time{color:var(--soft);white-space:nowrap}
+.stages p{grid-column:2/-1;color:var(--soft)}
+.needs li,.files li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.needs li:first-child,.files li:first-child{border:0;padding-top:0}
+.needs li:last-child,.files li:last-child{padding-bottom:0}
+.needs span,.files span{color:var(--soft);text-align:right}
+.needs .wait span{color:var(--glow);font-weight:600}
+.updates{margin-top:20px}
+.updates li{display:grid;grid-template-columns:110px minmax(0,68ch);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.updates li:first-child{border:0;padding-top:0}.updates li:last-child{padding-bottom:0}
+footer{margin-top:34px;color:var(--soft);max-width:70ch}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:34px}.core{max-width:220px}.cols{grid-template-columns:minmax(0,1fr)}section{padding:20px}.updates li{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){.core .fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="page" id="page"><noscript>Please turn on JavaScript to see your project.</noscript></div>
+<script src="project.js"></script>
+<script>
+(() => {
+  const P = window.PROJECT, root = document.getElementById('page');
+  const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null && k !== '')); return e; };
+  const day = (iso, o = {day: 'numeric', month: 'short'}) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', {...o, timeZone: 'UTC'});
+  const n = P.stages.length, now = Math.max(0, Math.min(n, P.now)), cur = P.stages[now], waiting = P.needs.filter(x => !x.got);
+  document.title = `${P.client} | BlackCore Studio`;
+
+  const logo = el('img'); logo.src = 'icon.png'; logo.alt = '';
+  const head = el('header', '', el('div', 'brand', logo, 'BLACKCORE STUDIO'));
+  const wa = () => { const a = el('a', 'btn', 'WhatsApp us'); a.href = `https://wa.me/${P.whatsapp.replace(/\D/g, '')}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+  if (P.whatsapp) head.append(wa());
+
+  // The logo's hexagon doubles as the progress ring.
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 200 220'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `${now} of ${n} stages finished`);
+  const hex = 'M100 8 188 59V161L100 212 12 161V59Z';
+  svg.innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6a75"/><stop offset="1" stop-color="#c40a1a"/></linearGradient></defs>
+    <path d="${hex}" fill="#100d0d" stroke="#3a2d2e" stroke-width="7" stroke-linejoin="round"/>
+    <path class="fill" d="${hex}" fill="none" stroke="#ff2f42" stroke-width="7" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <path d="M100 74 132 92 100 110 68 92Z" fill="url(#g)"/><path d="M68 92 100 110V147L68 129Z" fill="#8f0813"/><path d="M132 92 100 110V147L132 129Z" fill="#c20d1c"/>`;
+  const core = el('div', 'core', svg, el('p', '', `${now} of ${n} stages finished`));
+
+  root.replaceChildren(head,
+    el('div', 'hero',
+      el('div', '', el('h1', '', P.client), el('p', 'what', P.project),
+        el('div', 'now', el('b', '', cur ? `Now: ${cur.name.toLowerCase()}` : 'Finished. Your project is live.'),
+          el('span', '', cur ? `${cur.note} Due ${day(cur.date, {weekday: 'long', day: 'numeric', month: 'long'})}.` : 'Thank you for working with us.'))),
+      core),
+    el('div', 'cols',
+      el('section', '', el('h2', '', 'Timeline'),
+        el('ol', 'stages', ...P.stages.map((s, i) => { const li = el('li', i < now ? 'done' : i === now ? 'here' : '', el('b', '', s.name), el('time', '', day(s.date)), el('p', '', s.note)); if (i === now) li.setAttribute('aria-current', 'step'); return li; }))),
+      el('div', 'stack',
+        el('section', '', el('h2', '', waiting.length ? `We need ${waiting.length} more ${waiting.length > 1 ? 'things' : 'thing'} from you` : 'We have everything we need'),
+          el('ul', 'needs', ...[...waiting, ...P.needs.filter(x => x.got)].map(x => el('li', x.got ? '' : 'wait', x.name, el('span', '', x.got ? 'Received' : x.by ? `By ${day(x.by)}` : 'Waiting'))))),
+        el('section', '', el('h2', '', 'Links and files'),
+          el('ul', 'files', ...P.files.map(f => { let name = f.name; if (/^https:\/\//.test(f.url || '')) { name = el('a', '', f.name); name.href = f.url; name.target = '_blank'; name.rel = 'noopener noreferrer'; } return el('li', '', name, el('span', '', f.note || '')); }))))),
+    el('section', 'updates', el('h2', '', 'Updates'), el('ul', '', ...P.updates.map(u => el('li', '', el('time', '', day(u.date)), el('p', '', u.text))))),
+    el('footer', '', el('p', '', 'We never ask for your passwords, PIN or TAC.' + (P.sample ? ' This is a sample project.' : ''))));
+  requestAnimationFrame(() => requestAnimationFrame(() => svg.querySelector('.fill').style.strokeDashoffset = 100 - (now / n) * 100));
+})();
+</script>
+</body>
+</html>
